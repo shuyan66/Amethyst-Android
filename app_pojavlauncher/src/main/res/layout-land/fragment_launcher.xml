@@ -26,6 +26,15 @@
             android:orientation="vertical">
 
             <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/offline_login_button"
+                style="@style/LauncherMenuButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/mcdl_space_small"
+                android:drawableStart="@android:drawable/ic_menu_myplaces"
+                android:text="@string/offline_login_title" />
+
+            <com.kdt.mcgui.LauncherMenuButton
                 android:id="@+id/custom_control_button"
                 style="@style/LauncherMenuButton"
                 android:layout_width="match_parent"

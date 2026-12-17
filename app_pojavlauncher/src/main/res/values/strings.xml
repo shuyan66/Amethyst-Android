@@ -550,4 +550,7 @@
     <string name="math_wrong_message">You failed the math test!</string>
     <string name="math_cancel">Cancel</string>
     <string name="device_info_title">Device check</string>
+    <string name="offline_login_title">Offline login</string>
+    <string name="offline_login_hint">No Microsoft account required. Enter a player name to start offline mode.</string>
+    <string name="offline_login_note">Offline accounts work for local single-player and LAN worlds. Premium-only servers will reject them.</string>
 </resources>

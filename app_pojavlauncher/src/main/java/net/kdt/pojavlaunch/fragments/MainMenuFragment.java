@@ -49,6 +49,7 @@ public class MainMenuFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        Button mOfflineLoginButton = view.findViewById(R.id.offline_login_button);
         Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
@@ -59,6 +60,9 @@ public class MainMenuFragment extends Fragment {
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
+        mOfflineLoginButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(),
+                LocalLoginFragment.class, LocalLoginFragment.TAG, null));
+
         mDeviceInfoButton.setOnClickListener(v -> new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.device_info_title)
                 .setMessage(net.kdt.pojavlaunch.ui.ScreenMetrics.describe(requireContext()))
@@ -66,7 +70,7 @@ public class MainMenuFragment extends Fragment {
                 .show());
 
         View[] interactiveViews = new View[]{
-                mCustomControlButton, mInstallJarButton,
+                mOfflineLoginButton, mCustomControlButton, mInstallJarButton,
                 mShareLogsButton, mOpenDirectoryButton, mDeviceInfoButton
         };
         for (View interactive : interactiveViews) {
@@ -75,6 +79,7 @@ public class MainMenuFragment extends Fragment {
         UiMotion.installInteractive(mEditProfileButton, false, 18f);
         UiMotion.installInteractive(mPlayButton, true, 30f);
         mVersionSpinner.setFocusable(true);
+        mOfflineLoginButton.setNextFocusForwardId(R.id.custom_control_button);
         mCustomControlButton.setNextFocusForwardId(R.id.install_jar_button);
         mInstallJarButton.setNextFocusForwardId(R.id.share_logs_button);
         mShareLogsButton.setNextFocusForwardId(R.id.open_files_button);
@@ -82,10 +87,10 @@ public class MainMenuFragment extends Fragment {
         mDeviceInfoButton.setNextFocusForwardId(R.id.mc_version_spinner);
         mVersionSpinner.setNextFocusForwardId(R.id.edit_profile_button);
         mEditProfileButton.setNextFocusForwardId(R.id.play_button);
-        UiMotion.staggerIn(mCustomControlButton, mInstallJarButton,
+        UiMotion.staggerIn(mOfflineLoginButton, mCustomControlButton, mInstallJarButton,
                 mShareLogsButton, mOpenDirectoryButton, mDeviceInfoButton, mVersionSpinner, mEditProfileButton, mPlayButton);
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
-        if (hasOnlineProfile()) {
+        if (Tools.hasPlayableProfile()) {
             mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
             mInstallJarButton.setOnLongClickListener(v -> {
                 runInstallerWithConfirmation(true);
@@ -113,7 +118,7 @@ public class MainMenuFragment extends Fragment {
         mOpenDirectoryButton.setOnClickListener((v)-> {
             if (Tools.isDemoProfile(v.getContext())){ // Say a different message when on demo profile since they might see the hidden demo folder
                 hasNoOnlineProfileDialog(getActivity(), getString(R.string.demo_unsupported), getString(R.string.change_account));
-            } else if (!hasOnlineProfile()) { // Otherwise display the generic pop-up to log in
+            } else if (!Tools.hasPlayableProfile()) { // Otherwise display the generic pop-up to log in
                 hasNoOnlineProfileDialog(requireActivity());
             } else openPath(v.getContext(), getCurrentProfileDirectory(), false);
 
