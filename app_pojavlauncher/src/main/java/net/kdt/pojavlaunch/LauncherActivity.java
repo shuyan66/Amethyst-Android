@@ -12,8 +12,6 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.database.Cursor;
-import android.graphics.RenderEffect;
-import android.graphics.Shader;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
@@ -500,7 +498,7 @@ public class LauncherActivity extends BaseActivity {
         mStatusIsland = findViewById(R.id.status_island);
         mRootView = findViewById(R.id.launcher_root);
         applyGlassBackdrop();
-        UiMotion.installInteractive(mSettingsButton, false, 18f);
+        UiMotion.installInteractive(mSettingsButton, false);
         if (mRootView != null) {
             mRootView.setOnApplyWindowInsetsListener((v, insets) -> {
                 applySafeInsets(insets);

@@ -127,7 +127,7 @@ public class DynamicIslandView extends LinearLayout {
         });
 
         mInputManager = (InputManager) context.getSystemService(Context.INPUT_SERVICE);
-        UiMotion.installInteractive(this, true, 22f);
+        UiMotion.installInteractive(this, true);
         refreshStatus();
     }
 

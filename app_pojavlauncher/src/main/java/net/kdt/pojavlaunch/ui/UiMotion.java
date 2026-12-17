@@ -64,7 +64,7 @@ public final class UiMotion {
      * Adds focus/hover/press feedback while keeping click dispatch intact.
      * The touch listener returns false so rapid clicks are not swallowed or duplicated.
      */
-    public static void installInteractive(final View view, boolean ring, final float ringRadiusDp) {
+    public static void installInteractive(final View view, boolean ring) {
         if (view == null) return;
         final Context context = view.getContext();
         final Drawable ringDrawable;

@@ -3,7 +3,6 @@ package net.kdt.pojavlaunch.fragments;
 import static net.kdt.pojavlaunch.Tools.dialogOnUiThread;
 import static net.kdt.pojavlaunch.Tools.hasMods;
 import static net.kdt.pojavlaunch.Tools.hasNoOnlineProfileDialog;
-import static net.kdt.pojavlaunch.Tools.hasOnlineProfile;
 import static net.kdt.pojavlaunch.Tools.openPath;
 import static net.kdt.pojavlaunch.Tools.runOnUiThread;
 import static net.kdt.pojavlaunch.Tools.shareLog;
@@ -78,10 +77,10 @@ public class MainMenuFragment extends Fragment {
                 mShareLogsButton, mOpenDirectoryButton, mDeviceInfoButton
         };
         for (View interactive : interactiveViews) {
-            UiMotion.installInteractive(interactive, false, 20f);
+            UiMotion.installInteractive(interactive, false);
         }
-        UiMotion.installInteractive(mEditProfileButton, false, 18f);
-        UiMotion.installInteractive(mPlayButton, true, 30f);
+        UiMotion.installInteractive(mEditProfileButton, false);
+        UiMotion.installInteractive(mPlayButton, true);
         mVersionSpinner.setFocusable(true);
         mOfflineLoginButton.setNextFocusForwardId(R.id.auto_mod_button);
         mAutoModButton.setNextFocusForwardId(R.id.custom_control_button);
