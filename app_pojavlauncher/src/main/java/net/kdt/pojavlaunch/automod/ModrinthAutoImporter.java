@@ -49,7 +49,7 @@ public final class ModrinthAutoImporter {
         public String log = "";
     }
 
-    private ModrinthAutoImporter() {}
+    public ModrinthAutoImporter() {}
 
     public Result importMod(String keywordInput, String gameVersionInput, String loaderInput,
                             boolean overwrite, File modsDir, LogListener listener) {
