@@ -10,6 +10,7 @@ import android.Manifest;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.database.Cursor;
 import android.graphics.RenderEffect;
 import android.graphics.Shader;
@@ -18,6 +19,8 @@ import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
@@ -58,6 +61,7 @@ import net.kdt.pojavlaunch.services.ProgressServiceKeeper;
 import net.kdt.pojavlaunch.tasks.AsyncMinecraftDownloader;
 import net.kdt.pojavlaunch.tasks.AsyncVersionList;
 import net.kdt.pojavlaunch.tasks.MinecraftDownloader;
+import net.kdt.pojavlaunch.ui.DynamicIslandView;
 import net.kdt.pojavlaunch.ui.UiMotion;
 import net.kdt.pojavlaunch.utils.DateUtils;
 import net.kdt.pojavlaunch.utils.NotificationUtils;
@@ -133,6 +137,8 @@ public class LauncherActivity extends BaseActivity {
     private FragmentContainerView mFragmentView;
     private ImageButton mSettingsButton;
     private ProgressLayout mProgressLayout;
+    private DynamicIslandView mStatusIsland;
+    private View mRootView;
     private ProgressServiceKeeper mProgressServiceKeeper;
     private ModloaderInstallTracker mInstallTracker;
     private NotificationManager mNotificationManager;
@@ -491,16 +497,91 @@ public class LauncherActivity extends BaseActivity {
         mSettingsButton = findViewById(R.id.setting_button);
         mAccountSpinner = findViewById(R.id.account_spinner);
         mProgressLayout = findViewById(R.id.progress_layout);
+        mStatusIsland = findViewById(R.id.status_island);
+        mRootView = findViewById(R.id.launcher_root);
         applyGlassBackdrop();
-        UiMotion.installInteractive(mSettingsButton, true, 18f);
+        UiMotion.installInteractive(mSettingsButton, false, 18f);
+        if (mRootView != null) {
+            mRootView.setOnApplyWindowInsetsListener((v, insets) -> {
+                applySafeInsets(insets);
+                return insets;
+            });
+            mRootView.requestApplyInsets();
+        }
     }
 
     private void applyGlassBackdrop() {
-        View backdrop = findViewById(R.id.glass_backdrop);
-        if (backdrop == null) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            float radius = getResources().getDimension(R.dimen.mcdl_glass_blur);
-            backdrop.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP));
+        // 9.9: no whole-screen blur. Glass lives on cards/buttons/island; the backdrop is low-saturation dark.
+    }
+
+    private void applySafeInsets(WindowInsets insets) {
+        if (insets == null) return;
+        int left;
+        int top;
+        int right;
+        int bottom;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            android.graphics.Insets safe = insets.getInsets(
+                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            left = safe.left;
+            top = safe.top;
+            right = safe.right;
+            bottom = safe.bottom;
+        } else {
+            left = insets.getSystemWindowInsetLeft();
+            top = insets.getSystemWindowInsetTop();
+            right = insets.getSystemWindowInsetRight();
+            bottom = insets.getSystemWindowInsetBottom();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                android.view.DisplayCutout cutout = insets.getDisplayCutout();
+                if (cutout != null) {
+                    left = Math.max(left, cutout.getSafeInsetLeft());
+                    top = Math.max(top, cutout.getSafeInsetTop());
+                    right = Math.max(right, cutout.getSafeInsetRight());
+                    bottom = Math.max(bottom, cutout.getSafeInsetBottom());
+                }
+            }
         }
+        float density = getResources().getDisplayMetrics().density;
+        int baseHorizontal = Math.round(8 * density);
+        int baseTop = Math.round(8 * density);
+        if (mStatusIsland != null) {
+            ViewGroup.LayoutParams raw = mStatusIsland.getLayoutParams();
+            if (raw instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) raw;
+                lp.setMarginStart(baseHorizontal + left);
+                lp.setMarginEnd(baseHorizontal + right);
+                lp.topMargin = baseTop + top;
+                mStatusIsland.setLayoutParams(lp);
+            }
+            mStatusIsland.onWindowMetricsChanged();
+        }
+        if (mFragmentView != null) {
+            mFragmentView.setPadding(left, 0, right, Math.max(0, bottom));
+        }
+        if (mAccountSpinner != null) {
+            ViewGroup.LayoutParams raw = mAccountSpinner.getLayoutParams();
+            if (raw instanceof ViewGroup.MarginLayoutParams) {
+                ((ViewGroup.MarginLayoutParams) raw).setMarginStart(left);
+                mAccountSpinner.setLayoutParams(raw);
+            }
+        }
+        if (mSettingsButton != null) {
+            ViewGroup.LayoutParams raw = mSettingsButton.getLayoutParams();
+            if (raw instanceof ViewGroup.MarginLayoutParams) {
+                ((ViewGroup.MarginLayoutParams) raw).setMarginEnd(baseHorizontal + right);
+                mSettingsButton.setLayoutParams(raw);
+            }
+        }
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        applyGlassBackdrop();
+        if (mStatusIsland != null) mStatusIsland.onWindowMetricsChanged();
+        if (mRootView != null) mRootView.requestApplyInsets();
+        View decorView = getWindow().getDecorView();
+        if (decorView != null) applySafeInsets(decorView.getRootWindowInsets());
     }
 }

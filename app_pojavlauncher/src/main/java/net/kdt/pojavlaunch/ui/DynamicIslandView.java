@@ -28,8 +28,8 @@ import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 
 /**
- * Collapsible dynamic-island style status pill for the launcher.
- * It lives only in LauncherActivity (:launcher process), never over the game surface.
+ * Collapsible dynamic-island status pill for the launcher.
+ * Lives only in LauncherActivity (:launcher process), never over the game surface.
  */
 public class DynamicIslandView extends LinearLayout {
     private static final String[] KERNELSU_PACKAGES = {
@@ -39,6 +39,7 @@ public class DynamicIslandView extends LinearLayout {
     private final TextView mSummary;
     private final TextView mDetails;
     private final GradientDrawable mBackground;
+    private float mScale = 1f;
     private boolean mExpanded = false;
     private ValueAnimator mAnimator;
     private final GestureDetector mGestureDetector;
@@ -57,6 +58,7 @@ public class DynamicIslandView extends LinearLayout {
 
     public DynamicIslandView(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
+        mScale = UiMotion.adaptiveScale(context);
         setOrientation(VERTICAL);
         setGravity(Gravity.CENTER_HORIZONTAL);
         setPadding(dp(16), dp(7), dp(16), dp(7));
@@ -69,13 +71,13 @@ public class DynamicIslandView extends LinearLayout {
         mBackground = new GradientDrawable();
         mBackground.setShape(GradientDrawable.RECTANGLE);
         mBackground.setColor(0xB80C1324);
-        mBackground.setStroke(dp(1), 0x66FFFFFF);
-        mBackground.setCornerRadius(dp(22));
+        mBackground.setStroke(Math.max(1, dp(1)), 0x66FFFFFF);
+        mBackground.setCornerRadius(dp(24));
         setBackground(mBackground);
 
         mSummary = new TextView(context);
         mSummary.setTextColor(0xFFFFFFFF);
-        mSummary.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        mSummary.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f * mScale);
         mSummary.setTypeface(Typeface.DEFAULT_BOLD);
         mSummary.setSingleLine(true);
         mSummary.setGravity(Gravity.CENTER);
@@ -84,7 +86,7 @@ public class DynamicIslandView extends LinearLayout {
 
         mDetails = new TextView(context);
         mDetails.setTextColor(0xFFD8E4FF);
-        mDetails.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        mDetails.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f * mScale);
         mDetails.setGravity(Gravity.START);
         mDetails.setLineSpacing(dp(2), 1f);
         mDetails.setIncludeFontPadding(false);
@@ -130,7 +132,7 @@ public class DynamicIslandView extends LinearLayout {
     }
 
     private int dp(float value) {
-        return Math.round(value * getResources().getDisplayMetrics().density);
+        return Math.round(value * mScale * getResources().getDisplayMetrics().density);
     }
 
     @Override
@@ -175,14 +177,32 @@ public class DynamicIslandView extends LinearLayout {
         return super.performClick();
     }
 
+    /** Re-read the window configuration after rotation, split-screen or fold changes. */
+    public void onWindowMetricsChanged() {
+        float newScale = UiMotion.adaptiveScale(getContext());
+        if (Math.abs(newScale - mScale) > 0.01f) {
+            mScale = newScale;
+            setPadding(dp(16), dp(7), dp(16), dp(7));
+            mSummary.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f * mScale);
+            mDetails.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f * mScale);
+            ViewGroup.LayoutParams dlp = mDetails.getLayoutParams();
+            if (dlp instanceof LinearLayout.LayoutParams) {
+                ((LinearLayout.LayoutParams) dlp).topMargin = dp(6);
+                mDetails.setLayoutParams(dlp);
+            }
+            updateCorner();
+        }
+        refreshStatus();
+    }
+
     private void toggle() {
         setExpanded(!mExpanded, true);
     }
 
     private void updateCorner() {
         int height = getHeight();
-        float radius = mExpanded ? Math.min(dp(22), height / 2f) : height / 2f;
-        if (radius <= 0) radius = dp(22);
+        float radius = mExpanded ? Math.min(dp(24), height / 2f) : height / 2f;
+        if (radius <= 0) radius = dp(24);
         mBackground.setCornerRadius(radius);
         if (android.os.Build.VERSION.SDK_INT >= 21) {
             invalidateOutline();
@@ -196,13 +216,21 @@ public class DynamicIslandView extends LinearLayout {
         }
     }
 
+    private int maxIslandWidth() {
+        int windowWidth = getResources().getDisplayMetrics().widthPixels;
+        if (getRootView() != null && getRootView().getWidth() > 0) {
+            windowWidth = getRootView().getWidth();
+        }
+        return Math.max(dp(96), windowWidth - dp(32));
+    }
+
     private void setExpanded(boolean expanded, boolean animate) {
         cancelAnimator();
         mExpanded = expanded;
         mDetails.setVisibility(expanded ? VISIBLE : GONE);
         mDetails.setAlpha(expanded ? 0f : 1f);
 
-        int maxWidth = getResources().getDisplayMetrics().widthPixels - dp(32);
+        int maxWidth = maxIslandWidth();
         measure(MeasureSpec.makeMeasureSpec(Math.max(maxWidth, dp(120)), MeasureSpec.AT_MOST),
                 MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
         int targetWidth = Math.max(dp(96), Math.min(getMeasuredWidth(), maxWidth));
@@ -329,7 +357,7 @@ public class DynamicIslandView extends LinearLayout {
         updateAccessibility();
 
         if (getWidth() > 0 && mAnimator == null) {
-            int maxWidth = getResources().getDisplayMetrics().widthPixels - dp(32);
+            int maxWidth = maxIslandWidth();
             measure(MeasureSpec.makeMeasureSpec(Math.max(maxWidth, dp(120)), MeasureSpec.AT_MOST),
                     MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
             int w = Math.max(dp(96), Math.min(getMeasuredWidth(), maxWidth));

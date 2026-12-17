@@ -549,4 +549,5 @@
     <string name="math_wrong_title">Wrong!</string>
     <string name="math_wrong_message">You failed the math test!</string>
     <string name="math_cancel">Cancel</string>
+    <string name="device_info_title">Device check</string>
 </resources>

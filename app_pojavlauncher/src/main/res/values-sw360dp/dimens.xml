@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="mcdl_glass_blur">28dp</dimen>
+    <dimen name="mcdl_radius_card">20dp</dimen>
+    <dimen name="mcdl_radius_panel">24dp</dimen>
+    <dimen name="mcdl_radius_small">12dp</dimen>
+</resources>

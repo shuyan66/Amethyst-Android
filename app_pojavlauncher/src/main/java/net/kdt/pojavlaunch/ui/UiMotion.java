@@ -1,19 +1,22 @@
 package net.kdt.pojavlaunch.ui;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.provider.Settings;
+import android.util.DisplayMetrics;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.Interpolator;
-import android.widget.Toast;
 
 import net.kdt.pojavlaunch.R;
 
 /** Shared motion helpers for the MCDL glass UI layer. */
 public final class UiMotion {
+    public static final long DURATION_PRESS = 120L;
+    public static final long DURATION_RELEASE = 160L;
     public static final long DURATION_SHORT = 180L;
     public static final long DURATION_MEDIUM = 280L;
     public static final Interpolator EASE_OUT = new DecelerateInterpolator(2.2f);
@@ -41,9 +44,25 @@ public final class UiMotion {
         return value * context.getResources().getDisplayMetrics().density;
     }
 
+    /** Scales glass corners, blur and island size for small windows / split screen. */
+    public static float adaptiveScale(Context context) {
+        Configuration cfg = context.getResources().getConfiguration();
+        int widthDp = cfg.screenWidthDp;
+        int heightDp = cfg.screenHeightDp;
+        if (widthDp <= 0 || heightDp <= 0) {
+            DisplayMetrics dm = context.getResources().getDisplayMetrics();
+            widthDp = Math.round(dm.widthPixels / dm.density);
+            heightDp = Math.round(dm.heightPixels / dm.density);
+        }
+        int minDim = Math.min(widthDp, heightDp);
+        if (minDim < 300) return 0.82f;
+        if (minDim < 340) return 0.9f;
+        return 1f;
+    }
+
     /**
-     * Adds focus/hover scale feedback and a visible focus ring.
-     * The focus ring uses View foreground (API 23+), the scale fallback still works on older APIs.
+     * Adds focus/hover/press feedback while keeping click dispatch intact.
+     * The touch listener returns false so rapid clicks are not swallowed or duplicated.
      */
     public static void installInteractive(final View view, boolean ring, final float ringRadiusDp) {
         if (view == null) return;
@@ -55,7 +74,7 @@ public final class UiMotion {
             ringDrawable = null;
         }
         view.setOnFocusChangeListener((v, hasFocus) -> {
-            animateScale(v, hasFocus ? 1.03f : 1f, hasFocus ? 2f : 0f, context);
+            animateScale(v, hasFocus ? 1.03f : 1f, hasFocus ? 2f : 0f, context, DURATION_SHORT);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 v.setForeground(hasFocus ? ringDrawable : null);
             }
@@ -63,15 +82,25 @@ public final class UiMotion {
         view.setOnHoverListener((v, event) -> {
             int action = event.getActionMasked();
             if (action == MotionEvent.ACTION_HOVER_ENTER) {
-                animateScale(v, 1.02f, 1.5f, context);
+                animateScale(v, 1.02f, 1.5f, context, DURATION_SHORT);
             } else if (action == MotionEvent.ACTION_HOVER_EXIT && !v.isFocused()) {
-                animateScale(v, 1f, 0f, context);
+                animateScale(v, 1f, 0f, context, DURATION_SHORT);
+            }
+            return false;
+        });
+        view.setOnTouchListener((v, event) -> {
+            int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) {
+                animateScale(v, 0.965f, 0f, context, DURATION_PRESS);
+            } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                boolean focused = v.isFocused();
+                animateScale(v, focused ? 1.03f : 1f, focused ? 2f : 0f, context, DURATION_RELEASE);
             }
             return false;
         });
     }
 
-    private static void animateScale(View view, float scale, float elevationDp, Context context) {
+    private static void animateScale(View view, float scale, float elevationDp, Context context, long duration) {
         if (!animationsEnabled(context)) {
             view.setScaleX(scale);
             view.setScaleY(scale);
@@ -82,7 +111,7 @@ public final class UiMotion {
                 .scaleX(scale)
                 .scaleY(scale)
                 .translationZ(dp(context, elevationDp))
-                .setDuration(DURATION_SHORT)
+                .setDuration(duration)
                 .setInterpolator(EASE_OUT)
                 .start();
     }
@@ -110,9 +139,5 @@ public final class UiMotion {
                     .setInterpolator(EASE_OUT)
                     .start();
         }
-    }
-
-    public static void toast(Context context, String message) {
-        Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
     }
 }

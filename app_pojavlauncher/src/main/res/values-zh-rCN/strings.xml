@@ -508,4 +508,5 @@
     <string name="math_wrong_title">答案错误！</string>
     <string name="math_wrong_message">数学题验证失败！</string>
     <string name="math_cancel">取消</string>
+    <string name="device_info_title">设备检测</string>
 </resources>

@@ -31,5 +31,19 @@
     <dimen name="fragment_padding_medium">@dimen/_10sdp</dimen>
     <!-- Misc paddings -->
     <dimen name="profile_editor_image_padding">@dimen/padding_small</dimen>
-    <dimen name="mcdl_glass_blur">28dp</dimen>
+    <dimen name="mcdl_glass_blur">20dp</dimen>
+    <dimen name="mcdl_radius_small">12dp</dimen>
+    <dimen name="mcdl_radius_card">16dp</dimen>
+    <dimen name="mcdl_radius_panel">20dp</dimen>
+    <dimen name="mcdl_page_margin">16dp</dimen>
+    <dimen name="mcdl_card_padding">16dp</dimen>
+    <dimen name="mcdl_space_small">8dp</dimen>
+    <dimen name="mcdl_space_medium">12dp</dimen>
+    <dimen name="mcdl_space_large">16dp</dimen>
+    <dimen name="mcdl_space_group">24dp</dimen>
+    <dimen name="mcdl_text_title">22sp</dimen>
+    <dimen name="mcdl_text_section">16sp</dimen>
+    <dimen name="mcdl_text_body">14sp</dimen>
+    <dimen name="mcdl_text_caption">12sp</dimen>
+    <dimen name="mcdl_icon_size">24dp</dimen>
 </resources>

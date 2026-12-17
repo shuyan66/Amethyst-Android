@@ -25,6 +25,13 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         view.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         super.onViewCreated(view, savedInstanceState);
+        androidx.recyclerview.widget.RecyclerView listView = getListView();
+        if (listView != null) {
+            int pad = getResources().getDimensionPixelSize(R.dimen.mcdl_page_margin);
+            listView.setClipToPadding(false);
+            listView.setPadding(pad, getResources().getDimensionPixelSize(R.dimen.mcdl_space_medium),
+                    pad, getResources().getDimensionPixelSize(R.dimen.mcdl_space_large));
+        }
     }
 
     @Override
