@@ -563,4 +563,6 @@
     <string name="auto_mod_overwrite">Overwrite existing file with the same name (skip by default)</string>
     <string name="auto_mod_start">Start import</string>
     <string name="auto_mod_need_input">Please enter the mod keyword and game version.</string>
+    <string name="mc_not_installed_offline">Minecraft %1$s is not installed, and there is no network connection to download it.</string>
+    <string name="mc_version_not_found">Version %1$s was not found in the version list. Please check your network and try again.</string>
 </resources>

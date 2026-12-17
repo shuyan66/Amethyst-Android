@@ -522,4 +522,6 @@
     <string name="auto_mod_overwrite">同名文件覆盖（默认跳过）</string>
     <string name="auto_mod_start">开始导入</string>
     <string name="auto_mod_need_input">请输入模组名称关键词和游戏版本。</string>
+    <string name="mc_not_installed_offline">Minecraft %1$s 尚未安装，且当前没有网络连接，无法下载。</string>
+    <string name="mc_version_not_found">版本列表中未找到 %1$s，请检查网络后重试。</string>
 </resources>
