@@ -517,4 +517,36 @@
     <string name="angelica_found_sfpew_notice">Angelica mod found, Simple FPE Wrapper not needed</string>
     <string name="use_angle_checkbox">Use ANGLE (might help FPS)</string>
 
+    <string name="mcdl_island_summary">Keyboard %1$d · Mouse %2$d · Gyro %3$s</string>
+    <string name="mcdl_state_available">available</string>
+    <string name="mcdl_state_unavailable">unavailable</string>
+    <string name="mcdl_status_keyboard_connected">Keyboard: connected (%1$d)</string>
+    <string name="mcdl_status_keyboard_absent">Keyboard: not connected</string>
+    <string name="mcdl_status_mouse_connected">Mouse: connected (%1$d)</string>
+    <string name="mcdl_status_mouse_absent">Mouse: not connected</string>
+    <string name="mcdl_status_capture_none">Mouse capture: off (launcher UI)</string>
+    <string name="mcdl_status_gyro_on">Gyro: available · on</string>
+    <string name="mcdl_status_gyro_off">Gyro: available · off</string>
+    <string name="mcdl_status_gyro_absent">Gyro: not available</string>
+    <string name="mcdl_status_fps">Frame limit: %1$s</string>
+    <string name="mcdl_status_fps_unset">not set</string>
+    <string name="mcdl_status_fps_value">%1$d FPS</string>
+    <string name="mcdl_status_root_installed">KernelSU: installed (not authorized)</string>
+    <string name="mcdl_status_root_absent">KernelSU: not detected</string>
+    <string name="mcdl_status_title">Status panel</string>
+    <string name="import_control_file_name">File name:</string>
+    <string name="java_gui_keyboard">Keyboard</string>
+    <string name="java_gui_copy">Copy</string>
+    <string name="java_gui_paste">Paste</string>
+    <string name="modpack_browse">Browse Modpacks</string>
+    <string name="modpack_import_archive">Import Zip or mrpack</string>
+    <string name="profile_custom_path">Custom path</string>
+    <string name="auth_microsoft_account">Microsoft Account</string>
+    <string name="auth_local_account">Local account</string>
+    <string name="login_started">Login started</string>
+    <string name="please_enter_number">Please enter a number.</string>
+    <string name="folder_not_exist">This folder (or file) does not exist</string>
+    <string name="math_wrong_title">Wrong!</string>
+    <string name="math_wrong_message">You failed the math test!</string>
+    <string name="math_cancel">Cancel</string>
 </resources>

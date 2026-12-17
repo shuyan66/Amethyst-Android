@@ -11,6 +11,8 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
+import android.graphics.RenderEffect;
+import android.graphics.Shader;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
@@ -56,6 +58,7 @@ import net.kdt.pojavlaunch.services.ProgressServiceKeeper;
 import net.kdt.pojavlaunch.tasks.AsyncMinecraftDownloader;
 import net.kdt.pojavlaunch.tasks.AsyncVersionList;
 import net.kdt.pojavlaunch.tasks.MinecraftDownloader;
+import net.kdt.pojavlaunch.ui.UiMotion;
 import net.kdt.pojavlaunch.utils.DateUtils;
 import net.kdt.pojavlaunch.utils.NotificationUtils;
 import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
@@ -488,5 +491,16 @@ public class LauncherActivity extends BaseActivity {
         mSettingsButton = findViewById(R.id.setting_button);
         mAccountSpinner = findViewById(R.id.account_spinner);
         mProgressLayout = findViewById(R.id.progress_layout);
+        applyGlassBackdrop();
+        UiMotion.installInteractive(mSettingsButton, true, 18f);
+    }
+
+    private void applyGlassBackdrop() {
+        View backdrop = findViewById(R.id.glass_backdrop);
+        if (backdrop == null) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            float radius = getResources().getDimension(R.dimen.mcdl_glass_blur);
+            backdrop.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP));
+        }
     }
 }

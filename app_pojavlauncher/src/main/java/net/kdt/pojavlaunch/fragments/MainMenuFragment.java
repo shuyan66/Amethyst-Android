@@ -31,6 +31,7 @@ import net.kdt.pojavlaunch.extra.ExtraCore;
 import net.kdt.pojavlaunch.modloaders.LWJGL3ifyUtils;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
+import net.kdt.pojavlaunch.ui.UiMotion;
 import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
 import net.kdt.pojavlaunch.value.launcherprofiles.MinecraftProfile;
 
@@ -58,6 +59,27 @@ public class MainMenuFragment extends Fragment {
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
+
+        View[] interactiveViews = new View[]{
+                mNewsButton, mDiscordButton, mCustomControlButton, mInstallJarButton,
+                mShareLogsButton, mOpenDirectoryButton
+        };
+        for (View interactive : interactiveViews) {
+            UiMotion.installInteractive(interactive, false, 20f);
+        }
+        UiMotion.installInteractive(mEditProfileButton, true, 18f);
+        UiMotion.installInteractive(mPlayButton, true, 30f);
+        mVersionSpinner.setFocusable(true);
+        mNewsButton.setNextFocusForwardId(R.id.discord_button);
+        mDiscordButton.setNextFocusForwardId(R.id.custom_control_button);
+        mCustomControlButton.setNextFocusForwardId(R.id.install_jar_button);
+        mInstallJarButton.setNextFocusForwardId(R.id.share_logs_button);
+        mShareLogsButton.setNextFocusForwardId(R.id.open_files_button);
+        mOpenDirectoryButton.setNextFocusForwardId(R.id.mc_version_spinner);
+        mVersionSpinner.setNextFocusForwardId(R.id.edit_profile_button);
+        mEditProfileButton.setNextFocusForwardId(R.id.play_button);
+        UiMotion.staggerIn(mNewsButton, mDiscordButton, mCustomControlButton, mInstallJarButton,
+                mShareLogsButton, mOpenDirectoryButton, mVersionSpinner, mEditProfileButton, mPlayButton);
 
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.discord_invite)));

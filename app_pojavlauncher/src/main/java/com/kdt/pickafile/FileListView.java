@@ -150,7 +150,7 @@ public class FileListView extends LinearLayout
                     fileSelectedListener.onFileSelected(path, path.getAbsolutePath());
                 }
             } else {
-                Toast.makeText(context, "This folder (or file) doesn't exist", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, R.string.folder_not_exist, Toast.LENGTH_SHORT).show();
                 refreshPath();
             }
         } catch (Exception e){

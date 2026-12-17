@@ -89,13 +89,13 @@ public class MathQuestionPreference extends SwitchPreferenceCompat {
                         if (userAnswer == answer) {
                             super.onClick();
                         } else {
-                            dialog(ctx, "Wrong!", "You failed the math test!");
+                            dialog(ctx, ctx.getString(R.string.math_wrong_title), ctx.getString(R.string.math_wrong_message));
                         }
                     } catch (NumberFormatException e) {
-                        Toast.makeText(ctx, "Please enter a number.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(ctx, R.string.please_enter_number, Toast.LENGTH_SHORT).show();
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.math_cancel, null)
                 .show();
 
         Button positiveButton = mathDialog.getButton(DialogInterface.BUTTON_POSITIVE);
