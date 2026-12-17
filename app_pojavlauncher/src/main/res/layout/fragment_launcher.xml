@@ -35,6 +35,15 @@
                 android:text="@string/offline_login_title" />
 
             <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/auto_mod_button"
+                style="@style/LauncherMenuButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/mcdl_space_small"
+                android:drawableStart="@drawable/ic_menu_install_jar"
+                android:text="@string/auto_mod_title" />
+
+            <com.kdt.mcgui.LauncherMenuButton
                 android:id="@+id/custom_control_button"
                 style="@style/LauncherMenuButton"
                 android:layout_width="match_parent"

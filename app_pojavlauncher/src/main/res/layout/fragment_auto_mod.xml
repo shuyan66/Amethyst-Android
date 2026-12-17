@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:padding="@dimen/mcdl_page_margin"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_glass_card"
+            android:elevation="6dp"
+            android:orientation="vertical"
+            android:padding="@dimen/mcdl_card_padding">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/auto_mod_title"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/mcdl_text_title"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/mcdl_space_small"
+                android:text="@string/auto_mod_subtitle"
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/mcdl_text_caption" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/mcdl_space_large"
+                android:text="@string/auto_mod_keyword_label"
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/mcdl_text_caption" />
+
+            <com.kdt.mcgui.MineEditText
+                android:id="@+id/auto_mod_keyword"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="@dimen/mcdl_space_small"
+                android:imeOptions="flagNoExtractUi"
+                android:inputType="text"
+                android:singleLine="true"
+                android:hint="@string/auto_mod_keyword_hint"
+                android:textColorHint="@color/secondary_text"
+                android:textSize="@dimen/mcdl_text_body" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/mcdl_space_medium"
+                android:text="@string/auto_mod_version_label"
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/mcdl_text_caption" />
+
+            <com.kdt.mcgui.MineEditText
+                android:id="@+id/auto_mod_version"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="@dimen/mcdl_space_small"
+                android:imeOptions="flagNoExtractUi"
+                android:inputType="text"
+                android:singleLine="true"
+                android:hint="@string/auto_mod_version_hint"
+                android:textColorHint="@color/secondary_text"
+                android:textSize="@dimen/mcdl_text_body" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/mcdl_space_medium"
+                android:text="@string/auto_mod_loader_label"
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/mcdl_text_caption" />
+
+            <Spinner
+                android:id="@+id/auto_mod_loader"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="@dimen/mcdl_space_small"
+                android:background="@drawable/bg_glass_button"
+                android:paddingStart="@dimen/mcdl_space_medium"
+                android:paddingEnd="@dimen/mcdl_space_medium"
+                android:popupBackground="@color/background_status_bar" />
+
+            <CheckBox
+                android:id="@+id/auto_mod_overwrite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/mcdl_space_medium"
+                android:minHeight="48dp"
+                android:text="@string/auto_mod_overwrite"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/mcdl_text_caption" />
+
+            <com.kdt.mcgui.MineButton
+                android:id="@+id/auto_mod_import_button"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="@dimen/mcdl_space_medium"
+                android:text="@string/auto_mod_start"
+                android:textColor="@android:color/white" />
+
+            <TextView
+                android:id="@+id/auto_mod_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/mcdl_space_large"
+                android:fontFamily="monospace"
+                android:lineSpacingExtra="4dp"
+                android:minHeight="96dp"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/mcdl_text_caption" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

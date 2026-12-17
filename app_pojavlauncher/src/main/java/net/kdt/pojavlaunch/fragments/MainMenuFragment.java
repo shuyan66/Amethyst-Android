@@ -50,6 +50,7 @@ public class MainMenuFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         Button mOfflineLoginButton = view.findViewById(R.id.offline_login_button);
+        Button mAutoModButton = view.findViewById(R.id.auto_mod_button);
         Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
@@ -63,6 +64,9 @@ public class MainMenuFragment extends Fragment {
         mOfflineLoginButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(),
                 LocalLoginFragment.class, LocalLoginFragment.TAG, null));
 
+        mAutoModButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(),
+                AutoModFragment.class, AutoModFragment.TAG, null));
+
         mDeviceInfoButton.setOnClickListener(v -> new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.device_info_title)
                 .setMessage(net.kdt.pojavlaunch.ui.ScreenMetrics.describe(requireContext()))
@@ -70,7 +74,7 @@ public class MainMenuFragment extends Fragment {
                 .show());
 
         View[] interactiveViews = new View[]{
-                mOfflineLoginButton, mCustomControlButton, mInstallJarButton,
+                mOfflineLoginButton, mAutoModButton, mCustomControlButton, mInstallJarButton,
                 mShareLogsButton, mOpenDirectoryButton, mDeviceInfoButton
         };
         for (View interactive : interactiveViews) {
@@ -79,7 +83,8 @@ public class MainMenuFragment extends Fragment {
         UiMotion.installInteractive(mEditProfileButton, false, 18f);
         UiMotion.installInteractive(mPlayButton, true, 30f);
         mVersionSpinner.setFocusable(true);
-        mOfflineLoginButton.setNextFocusForwardId(R.id.custom_control_button);
+        mOfflineLoginButton.setNextFocusForwardId(R.id.auto_mod_button);
+        mAutoModButton.setNextFocusForwardId(R.id.custom_control_button);
         mCustomControlButton.setNextFocusForwardId(R.id.install_jar_button);
         mInstallJarButton.setNextFocusForwardId(R.id.share_logs_button);
         mShareLogsButton.setNextFocusForwardId(R.id.open_files_button);
@@ -87,7 +92,7 @@ public class MainMenuFragment extends Fragment {
         mDeviceInfoButton.setNextFocusForwardId(R.id.mc_version_spinner);
         mVersionSpinner.setNextFocusForwardId(R.id.edit_profile_button);
         mEditProfileButton.setNextFocusForwardId(R.id.play_button);
-        UiMotion.staggerIn(mOfflineLoginButton, mCustomControlButton, mInstallJarButton,
+        UiMotion.staggerIn(mOfflineLoginButton, mAutoModButton, mCustomControlButton, mInstallJarButton,
                 mShareLogsButton, mOpenDirectoryButton, mDeviceInfoButton, mVersionSpinner, mEditProfileButton, mPlayButton);
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         if (Tools.hasPlayableProfile()) {

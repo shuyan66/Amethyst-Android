@@ -276,6 +276,11 @@ public final class Tools {
         return getGameDirPath(LauncherProfiles.getCurrentProfile());
     }
 
+    @NonNull
+    public static File getCurrentModsDir() {
+        return new File(getGameDir(), "mods");
+    }
+
     /**
      * Searches for mod in mods directory of current selected profile
      * Not case-sensitive

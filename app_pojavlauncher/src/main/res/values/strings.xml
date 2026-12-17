@@ -553,4 +553,14 @@
     <string name="offline_login_title">Offline login</string>
     <string name="offline_login_hint">No Microsoft account required. Enter a player name to start offline mode.</string>
     <string name="offline_login_note">Offline accounts work for local single-player and LAN worlds. Premium-only servers will reject them.</string>
+    <string name="auto_mod_title">Auto import mod</string>
+    <string name="auto_mod_subtitle">Search and download mods from the official Modrinth API into the current profile's mods folder.</string>
+    <string name="auto_mod_keyword_label">Mod keyword</string>
+    <string name="auto_mod_keyword_hint">e.g. sodium, lithium, JEI</string>
+    <string name="auto_mod_version_label">Game version</string>
+    <string name="auto_mod_version_hint">e.g. 1.21.4</string>
+    <string name="auto_mod_loader_label">Loader</string>
+    <string name="auto_mod_overwrite">Overwrite existing file with the same name (skip by default)</string>
+    <string name="auto_mod_start">Start import</string>
+    <string name="auto_mod_need_input">Please enter the mod keyword and game version.</string>
 </resources>
