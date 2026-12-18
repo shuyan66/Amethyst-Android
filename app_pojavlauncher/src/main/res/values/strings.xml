@@ -117,6 +117,17 @@
     <string name="control_mouse">Mouse</string>
     <string name="control_mouseoff">Mouse: off</string>
     <string name="control_mouseon">Mouse: on </string>
+    <string name="control_special_keyboard">Keyboard</string>
+    <string name="control_special_gui">GUI</string>
+    <string name="control_special_mouse_primary">PRI</string>
+    <string name="control_special_mouse_secondary">SEC</string>
+    <string name="control_special_virtual_mouse">Mouse</string>
+    <string name="control_special_mouse_middle">MID</string>
+    <string name="control_special_scroll_up">SCROLLUP</string>
+    <string name="control_special_scroll_down">SCROLLDOWN</string>
+    <string name="control_special_menu">MENU</string>
+    <string name="control_special_mouse_back">BCK</string>
+    <string name="control_special_mouse_forward">FWD</string>
 
     <!-- MainActivity: Menu advanced controls -->
     <string name="control_forceclose">Force close</string>

@@ -2,10 +2,12 @@ package net.kdt.pojavlaunch.customcontrols;
 
 import static net.kdt.pojavlaunch.LwjglGlfwKeycode.GLFW_KEY_UNKNOWN;
 
+import android.content.Context;
 import android.util.ArrayMap;
 
 import androidx.annotation.Keep;
 
+import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.customcontrols.buttons.ControlInterface;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
@@ -155,6 +157,59 @@ public class ControlData {
         );
     }
 
+    /**
+     * @return the string resource ID of the Chinese/default label for a special control button,
+     *         or 0 if this keycode is not a special button.
+     */
+    public static int getSpecialButtonNameRes(int keycode) {
+        switch (keycode) {
+            case SPECIALBTN_KEYBOARD: return R.string.control_special_keyboard;
+            case SPECIALBTN_TOGGLECTRL: return R.string.control_special_gui;
+            case SPECIALBTN_MOUSEPRI: return R.string.control_special_mouse_primary;
+            case SPECIALBTN_MOUSESEC: return R.string.control_special_mouse_secondary;
+            case SPECIALBTN_VIRTUALMOUSE: return R.string.control_special_virtual_mouse;
+            case SPECIALBTN_MOUSEMID: return R.string.control_special_mouse_middle;
+            case SPECIALBTN_SCROLLUP: return R.string.control_special_scroll_up;
+            case SPECIALBTN_SCROLLDOWN: return R.string.control_special_scroll_down;
+            case SPECIALBTN_MENU: return R.string.control_special_menu;
+            case SPECIALBTN_MOUSEBCK: return R.string.control_special_mouse_back;
+            case SPECIALBTN_MOUSEFWD: return R.string.control_special_mouse_forward;
+            default: return 0;
+        }
+    }
+
+    /** The original English default names that older control layouts may still contain. */
+    private static String getSpecialButtonDefaultName(int keycode) {
+        switch (keycode) {
+            case SPECIALBTN_KEYBOARD: return "Keyboard";
+            case SPECIALBTN_TOGGLECTRL: return "GUI";
+            case SPECIALBTN_MOUSEPRI: return "PRI";
+            case SPECIALBTN_MOUSESEC: return "SEC";
+            case SPECIALBTN_VIRTUALMOUSE: return "Mouse";
+            case SPECIALBTN_MOUSEMID: return "MID";
+            case SPECIALBTN_SCROLLUP: return "SCROLLUP";
+            case SPECIALBTN_SCROLLDOWN: return "SCROLLDOWN";
+            case SPECIALBTN_MENU: return "MENU";
+            case SPECIALBTN_MOUSEBCK: return "BCK";
+            case SPECIALBTN_MOUSEFWD: return "FWD";
+            default: return null;
+        }
+    }
+
+    /**
+     * Localize the displayed name of the old default special buttons while leaving custom names alone.
+     */
+    public static String getSpecialButtonDisplayName(Context context, ControlData data) {
+        if (data == null || data.name == null || data.keycodes == null) return data == null ? null : data.name;
+        for (int keycode : data.keycodes) {
+            String defaultName = getSpecialButtonDefaultName(keycode);
+            if (defaultName != null && defaultName.equals(data.name)) {
+                return context.getString(getSpecialButtonNameRes(keycode));
+            }
+        }
+        return data.name;
+    }
+
     public static ControlData[] getSpecialButtons() {
         if (SPECIAL_BUTTONS == null) {
             SPECIAL_BUTTONS = new ControlData[]{
@@ -177,11 +232,11 @@ public class ControlData {
         return SPECIAL_BUTTONS;
     }
 
-    public static List<String> buildSpecialButtonArray() {
+    public static List<String> buildSpecialButtonArray(Context context) {
         if (SPECIAL_BUTTON_NAME_ARRAY == null) {
             List<String> nameList = new ArrayList<>();
             for (ControlData btn : getSpecialButtons()) {
-                nameList.add("SPECIAL_" + btn.name);
+                nameList.add(context.getString(getSpecialButtonNameRes(btn.keycodes[0])));
             }
             SPECIAL_BUTTON_NAME_ARRAY = nameList;
             Collections.reverse(SPECIAL_BUTTON_NAME_ARRAY);

@@ -81,7 +81,7 @@ public class ControlButton extends TextView implements ControlInterface {
             mRectPaint.setAlpha(60);
         }
 
-        setText(properties.name);
+        setText(ControlData.getSpecialButtonDisplayName(getContext(), properties));
     }
 
     @Override

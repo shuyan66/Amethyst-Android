@@ -159,7 +159,7 @@ public class EditControlSideDialog extends SideDialogView {
         mForwardLockSwitch.setVisibility(GONE);
         mAbsoluteTrackingSwitch.setVisibility(GONE);
 
-        mNameEditText.setText(data.name);
+        mNameEditText.setText(ControlData.getSpecialButtonDisplayName(mDialogContent.getContext(), data));
         mWidthEditText.setText(String.valueOf(data.getWidth()));
         mHeightEditText.setText(String.valueOf(data.getHeight()));
 
@@ -263,7 +263,7 @@ public class EditControlSideDialog extends SideDialogView {
     private void loadAdapter() {
         //Initialize adapter for keycodes
         mAdapter = new ArrayAdapter<>(mDialogContent.getContext(), R.layout.item_centered_textview);
-        mSpecialArray = ControlData.buildSpecialButtonArray();
+        mSpecialArray = ControlData.buildSpecialButtonArray(mDialogContent.getContext());
 
         mAdapter.addAll(mSpecialArray);
         mAdapter.addAll(EfficientAndroidLWJGLKeycode.generateKeyName());
