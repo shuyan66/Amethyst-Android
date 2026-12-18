@@ -231,6 +231,11 @@ public class MinecraftDownloader {
         NativesExtractor nativesExtractor = new NativesExtractor(targetDirectory);
         int extractedCount = 0;
         for(File source : mDeclaredNatives) {
+            if(!source.exists() || source.length() == 0) {
+                Log.w("MinecraftDownloader", "Native archive missing, skipping: " + source.getAbsolutePath());
+                extractedCount++;
+                continue;
+            }
             nativesExtractor.extractFromAar(source);
             extractedCount++;
             ProgressLayout.setProgress(ProgressLayout.DOWNLOAD_MINECRAFT, extractedCount * 100 / totalCount,
@@ -353,9 +358,20 @@ public class MinecraftDownloader {
      * @throws IOException in case if download scheduling fails.
      */
     private void scheduleNativeLibraryDownload(String baseRepository, DependentLibrary dependentLibrary) throws IOException {
-        String path = FileUtils.removeExtension(Tools.artifactToPath(dependentLibrary)) + ".aar";
-        String downloadUrl = baseRepository + path;
-        File targetPath = new File(Tools.DIR_HOME_LIBRARY, path);
+        String targetRelativePath = FileUtils.removeExtension(Tools.artifactToPath(dependentLibrary)) + ".aar";
+        File targetPath = new File(Tools.DIR_HOME_LIBRARY, targetRelativePath);
+        String version = dependentLibrary.name.substring(dependentLibrary.name.lastIndexOf(':') + 1);
+        String downloadVersion = version.endsWith("-mojang")
+                ? version.substring(0, version.length() - "-mojang".length()) : version;
+        String downloadPath;
+        if (downloadVersion.equals(version)) {
+            downloadPath = targetRelativePath;
+        } else {
+            // Minecraft 26.x uses a -mojang JNA build that is not on Maven Central.
+            // JNA's Android AAR ships the same native dispatcher under the plain version.
+            downloadPath = "net/java/dev/jna/jna/" + downloadVersion + "/jna-" + downloadVersion + ".aar";
+        }
+        String downloadUrl = baseRepository + downloadPath;
         mDeclaredNatives.add(targetPath);
         scheduleDownload(targetPath, DownloadMirror.DOWNLOAD_CLASS_LIBRARIES, downloadUrl, null, 0, true);
     }
