@@ -93,6 +93,16 @@ public class LauncherPreferences {
                     .apply();
         }
 
+        // The 1.7.10 60 FPS cap: "force vsync" used to default to true on powerful devices, which
+        // pins eglSwapInterval to 1 whatever the game asks for. Turn it off (once) so that
+        // glfwSwapInterval(0) coming from the game really uncaps the frame rate.
+        if (!DEFAULT_PREF.getBoolean("mcdl_force_vsync_off", false)) {
+            DEFAULT_PREF.edit()
+                    .putBoolean("force_vsync", false)
+                    .putBoolean("mcdl_force_vsync_off", true)
+                    .apply();
+        }
+
         PREF_BUTTONSIZE = DEFAULT_PREF.getInt("buttonscale", 100);
         PREF_MOUSESCALE = DEFAULT_PREF.getInt("mousescale", 100)/100f;
         PREF_MOUSESPEED = ((float)DEFAULT_PREF.getInt("mousespeed",100))/100f;
@@ -116,7 +126,7 @@ public class LauncherPreferences {
         PREF_GYRO_SMOOTHING = DEFAULT_PREF.getBoolean("gyroSmoothing", true);
         PREF_GYRO_INVERT_X = DEFAULT_PREF.getBoolean("gyroInvertX", false);
         PREF_GYRO_INVERT_Y = DEFAULT_PREF.getBoolean("gyroInvertY", false);
-        PREF_FORCE_VSYNC = DEFAULT_PREF.getBoolean("force_vsync", isDevicePowerful);
+        PREF_FORCE_VSYNC = DEFAULT_PREF.getBoolean("force_vsync", false);
         PREF_BUTTON_ALL_CAPS = DEFAULT_PREF.getBoolean("buttonAllCaps", true);
         PREF_DUMP_SHADERS = DEFAULT_PREF.getBoolean("dump_shaders", false);
         PREF_DEADZONE_SCALE = ((float) DEFAULT_PREF.getInt("gamepad_deadzone_scale", 100))/100f;
