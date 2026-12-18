@@ -15,7 +15,6 @@ import android.graphics.SurfaceTexture;
 import android.os.Build;
 import android.util.AttributeSet;
 import android.util.Log;
-import android.view.Display;
 import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -482,39 +481,17 @@ public class MinecraftGLSurface extends View implements GrabListener, DirectGame
         refreshSize(true);
         // Ensures we run at correct refresh rate (should also NOT change the resolution being used)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            try {
-                Display display = getDisplay();
-                Display.Mode mode = display == null ? null : display.getMode();
-                float maxHz = mode == null ? 120f : mode.getRefreshRate();
-                if (mode != null) {
-                    for (float altHz : mode.getAlternativeRefreshRates()) {
-                        maxHz = Math.max(maxHz, altHz);
-                    }
-                }
-                if (maxHz < 60f) maxHz = 60f;
-                // ALWAYS instead of ONLY_IF_SEAMLESS: the seamless mode silently keeps the panel
-                // at 60 Hz on several devices, which is exactly what caps the game at 60 FPS.
-                surface.setFrameRate(maxHz, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT, Surface.CHANGE_FRAME_RATE_ALWAYS);
-            } catch (Throwable ignored) {}
+            float maxHz = 120f; // Set to 120 by default just to be safe
+            for (float altHz : getDisplay().getMode().getAlternativeRefreshRates()) {
+                maxHz = Math.max(maxHz, altHz);
+            }
+            surface.setFrameRate(maxHz, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT, Surface.CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS);
         }
 
         //Load Minecraft options:
         MCOptionUtils.set("fullscreen", "off");
         MCOptionUtils.set("overrideWidth", String.valueOf(windowWidth));
         MCOptionUtils.set("overrideHeight", String.valueOf(windowHeight));
-        // Never let the game cap itself at 60 FPS (old versions/instances ship maxFps:60)
-        try {
-            String maxFpsOption = MCOptionUtils.get("maxFps");
-            if (maxFpsOption == null) {
-                MCOptionUtils.set("maxFps", "260");
-            } else {
-                int maxFpsValue = Integer.parseInt(maxFpsOption.trim());
-                if (maxFpsValue > 0 && maxFpsValue < 120) {
-                    MCOptionUtils.set("maxFps", "260");
-                    MCOptionUtils.set("enableVsync", "false");
-                }
-            }
-        } catch (Throwable ignored) {}
         MCOptionUtils.save();
         getMcScale();
 
