@@ -21,9 +21,11 @@ public class GyroControl implements SensorEventListener, GrabListener {
     /* How much distance has to be moved before taking into account the gyro */
     private static final float SINGLE_AXIS_LOW_PASS_THRESHOLD = 1.13F;
     private static final float MULTI_AXIS_LOW_PASS_THRESHOLD = 1.3F;
-    // Warmup period of 2 since the first read from the sensor seems to produce a bogus value,
-    // which creates a far too large of a difference on the Y axis once actual sensor data comes in
-    private static final int ROTATION_VECTOR_WARMUP_PERIOD = 2;
+    /* The first read from the sensor seems to produce a bogus value, which creates a far too large
+       of a difference on the Y axis once actual sensor data comes in, so skip it. */
+    private static final int ROTATION_VECTOR_WARMUP_PERIOD = 1;
+    /* Weight of the newest sample in the smoothing filter (0.5 would be a plain 2 frame average) */
+    private static final float SMOOTHING_NEW_SAMPLE_WEIGHT = 0.65F;
 
     private final WindowManager mWindowManager;
     private int mSurfaceRotation;
@@ -186,9 +188,21 @@ public class GyroControl implements SensorEventListener, GrabListener {
         xTotal += mAngleBuffer[mHistoryIndex][1];
         yTotal += mAngleBuffer[mHistoryIndex][2];
 
-        // compute the moving average
-        xAverage = xTotal / mAngleBuffer.length;
-        yAverage = yTotal / mAngleBuffer.length;
+        if (mAngleBuffer.length == 1) {
+            xAverage = xTotal;
+            yAverage = yTotal;
+            return;
+        }
+
+        // Weighted average: lean on the newest sample so the smoothing does not add
+        // a whole sample of latency anymore (it used to be a plain 2 frame average).
+        float newestX = mAngleBuffer[mHistoryIndex][1];
+        float newestY = mAngleBuffer[mHistoryIndex][2];
+        int olderCount = mAngleBuffer.length - 1;
+        xAverage = newestX * SMOOTHING_NEW_SAMPLE_WEIGHT
+                + ((xTotal - newestX) / olderCount) * (1f - SMOOTHING_NEW_SAMPLE_WEIGHT);
+        yAverage = newestY * SMOOTHING_NEW_SAMPLE_WEIGHT
+                + ((yTotal - newestY) / olderCount) * (1f - SMOOTHING_NEW_SAMPLE_WEIGHT);
     }
 
     /** Reset the moving average data */

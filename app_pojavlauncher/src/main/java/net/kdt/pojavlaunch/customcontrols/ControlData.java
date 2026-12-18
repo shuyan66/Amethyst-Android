@@ -197,6 +197,44 @@ public class ControlData {
     }
 
     /**
+     * Chinese labels for the English names that come from the bundled control layouts
+     * (default.json and the per-install copies made from it).
+     * Only an exact match of a stock name is translated, so custom names stay untouched.
+     *
+     * @return the localized name, or null when the name is not a stock button name
+     */
+    public static String getDefaultLayoutButtonDisplayName(String name) {
+        if (name == null) return null;
+        switch (name) {
+            case "Jump": return "跳跃";
+            case "Crouch": return "潜行";
+            case "Sprint": return "疾跑";
+            case "Shift": return "Shift";
+            case "CTRL": return "Ctrl";
+            case "Menu": return "菜单";
+            case "Pause": return "暂停";
+            case "Inv.": return "背包";
+            case "Inventory": return "背包";
+            case "Chat": return "聊天";
+            case "Exit\nMenu": return "退出菜单";
+            case "Hide\nGUI": return "隐藏界面";
+            case "Third\nPerson": return "切换视角";
+            case "Debug\nMenu": return "调试菜单";
+            case "Off\nHand": return "副手";
+            case "Offhand": return "副手";
+            case "Left\nClick": return "左键";
+            case "Right\nClick": return "右键";
+            case "Middle\nClick": return "中键";
+            case "Mouse\nToggle": return "鼠标切换";
+            case "Keyboard": return "键盘";
+            case "New": return "新按键";
+            case "Welcome to the Editor.\nTap a button to see what you can do!\nTap the gear at the top to see more options.":
+                return "编辑器提示\n点一个按钮看看能做什么！\n点顶部的齿轮可以看到更多选项。";
+            default: return null;
+        }
+    }
+
+    /**
      * Localize the displayed name of the old default special buttons while leaving custom names alone.
      */
     public static String getSpecialButtonDisplayName(Context context, ControlData data) {
@@ -207,6 +245,9 @@ public class ControlData {
                 return context.getString(getSpecialButtonNameRes(keycode));
             }
         }
+        // Stock layout button names (Jump, Crouch, Left Click, ...) are localized too
+        String localizedDefault = getDefaultLayoutButtonDisplayName(data.name);
+        if (localizedDefault != null) return localizedDefault;
         return data.name;
     }
 
